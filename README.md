@@ -39,6 +39,8 @@ The only meaningful differences are `ENUM` syntax and `INTERVAL N HOUR`.
 
 
 
+
+
 ## Setup
 1. Start Apache + MySQL in XAMPP.
 2. `mysql -u root -e "CREATE DATABASE IF NOT EXISTS wiremit CHARACTER SET utf8mb4;"`
@@ -57,6 +59,10 @@ The only meaningful differences are `ENUM` syntax and `INTERVAL N HOUR`.
 
 ##
 
+
+
+
+
 ## Endpoints (Task 3)
 | Method | Path | Purpose |
 |--------|------|---------|
@@ -70,3 +76,19 @@ The only meaningful differences are `ENUM` syntax and `INTERVAL N HOUR`.
 I wrote standalone scripts for automated testing.
 - **Fee calculation:** `php tests/test_fees.php`
 - **API Endpoints:** `php tests/api_test.php` (Tests valid creation, invalid amounts, 404s, and 400 errors).
+
+
+
+
+
+
+## Task 4: Running with Docker
+
+You can run the entire stack (API + Database) with one command without needing XAMPP or a local PostgreSQL install.
+
+### Prerequisites
+- Docker and Docker Compose installed.
+
+### Run:
+```bash
+docker compose up --build
