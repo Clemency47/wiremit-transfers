@@ -1,0 +1,16 @@
+# OS
+Thumbs.db
+.DS_Store
+
+# Secrets
+.env
+
+# Logs
+logs/*.log
+
+# Editor
+.vscode/
+.idea/
+
+# Vendor (if you add composer later)
+/vendor/
