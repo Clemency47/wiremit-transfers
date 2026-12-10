@@ -1,0 +1,13 @@
+RewriteEngine On
+RewriteBase /wiremit-transfers/public/
+
+# Serve existing files directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route /api/xxx -> api/xxx.php
+RewriteRule ^api/([a-zA-Z0-9_-]+)/?$ api/$1.php [QSA,L]
+
+# All other paths -> index.php
+RewriteRule ^ index.php [QSA,L]
