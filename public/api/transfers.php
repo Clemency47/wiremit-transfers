@@ -47,7 +47,8 @@ try {
             exit;
         }
 
-        $fee   = calc_fee($amount);
+        // UPDATED: using calculate_fee instead of calc_fee
+        $fee   = calculate_fee($amount);
         $total = round($amount + $fee, 2);
 
         $ins = $pdo->prepare(
