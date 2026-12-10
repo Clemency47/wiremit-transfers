@@ -1,13 +1,22 @@
 RewriteEngine On
 RewriteBase /wiremit-transfers/public/
 
-# Serve existing files directly
+# Serve existing files/dirs as-is
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
 RewriteRule ^ - [L]
 
-# Route /api/xxx -> api/xxx.php
-RewriteRule ^api/([a-zA-Z0-9_-]+)/?$ api/$1.php [QSA,L]
+# Route /api/health
+RewriteRule ^api/health/?$ api/health.php [QSA,L]
 
-# All other paths -> index.php
+# Route /api/transfers and /api/transfers/ID and /api/transfers/ID/cancel
+RewriteRule ^api/transfers/([0-9]+)/cancel/?$ api/transfers.php?id=$1&action=cancel [QSA,L]
+RewriteRule ^api/transfers/([0-9]+)/?$ api/transfers.php?id=$1 [QSA,L]
+RewriteRule ^api/transfers/?$ api/transfers.php [QSA,L]
+
+# Route /api/customers/ID/transfers
+RewriteRule ^api/customers/([0-9]+)/transfers/?$ api/customers.php?id=$1 [QSA,L]
+RewriteRule ^api/customers/?$ api/customers.php [QSA,L]
+
+# Everything else -> index.php
 RewriteRule ^ index.php [QSA,L]
